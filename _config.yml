@@ -1,4 +1,5 @@
 title: Mike Cole
+url: https://colemike.com
 description: A blog about development technologies, with a Microsoft and JavaScript tilt.
 permalink: pretty
 markdown: kramdown #Kramdown plays well with highlight.js

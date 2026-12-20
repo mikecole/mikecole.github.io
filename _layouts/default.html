@@ -2,7 +2,7 @@
 <html lang="en" data-bs-theme="dark">
 
 <head>
-  {% assign description = 'Mike Cole is the principal consultant at Cole Consulting, LLC. He is also an experience conference speaker, and blogs about Microsoft, JavaScript, and other web-related technologies.' %}
+  {% assign description = 'Mike Cole is the principal consultant at Cole Consulting, LLC. He is also an experienced conference speaker, and blogs about Microsoft, JavaScript, and other web-related technologies.' %}
   {%- if page.meta-description -%}
   {% assign description = page.meta-description %}
   {%- endif -%}
@@ -21,7 +21,6 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta name="robots" content="max-image-preview:large">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
-  <meta name="description" content="{{ description }}">
   <link rel="shortcut icon" href="/favicon.ico">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@colemike">
@@ -30,8 +29,8 @@
   <meta name="twitter:description" content="{{ description }}">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://colemike.com{{ page.url }}">
-  <meta property="og:image" content="https://colemike.com/images/thumbs-up.jpg">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/thumbs-up.jpg' | absolute_url }}">
   <meta name="application-name" content="Mike Cole's Blog">
   <meta name="msapplication-TileColor" content="#ffffff">
   <meta name="msapplication-square70x70logo" content="/images/tile-tiny.png">
@@ -95,7 +94,6 @@
 
   <script>
     hljs.configure({ cssSelector: 'code', languages:[] });
-    hljs.highlightAll();
 
     hljs.addPlugin({
       "after:highlightElement": ({ el, text }) => {
@@ -143,7 +141,7 @@
 
         container.appendChild(copyButton);
 
-        var languageClass = el.classList.values().find(f => f.startsWith("language-"));
+        var languageClass = [...el.classList].find(f => f.startsWith("language-"));
         if (languageClass)
         {
           const languageBadge = document.createElement("div");
@@ -158,6 +156,8 @@
         wrapper.appendChild(container);
       }
     });
+
+    hljs.highlightAll();
 
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}

@@ -26,18 +26,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # LOL
-      # This will grab all tags from all posts, split them all by newline, filters out dupes, and creates a file for each
-      - run: |
-          mkdir -p _tag
-          grep -oP '(?<=tags: ).*' ./_posts/* -h | tr ' ' '\n' | sort -u | while read line ; do echo $'---\n'tag: $line$'\n---' > _tag/$line.md ; done
+      # GitHub Pages can't run custom plugins, so create the source files for
+      # the per-tag and per-month pages before building
+      - name: Generate tag and archive pages
+        run: sh scripts/generate-pages.sh
 
-      # This will grab dates from all posts, convert to "Month Year", filter by distinct values, and created a collection file for each
-      - shell: pwsh
-        run: |
-          New-Item -Path . -Name "_archive" -ItemType "directory"
-          Get-Content ./_posts/* | Select-String -Pattern '(?<=date: ).*' | foreach {$_ -replace("date: ","")} | foreach {$_ | get-date -Format "yyyy-MM-01" } | Sort-Object -Unique | foreach {"---`nmonth: ${_}`n---" | Out-File -FilePath "./_archive/${_}.md" }
-     
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:

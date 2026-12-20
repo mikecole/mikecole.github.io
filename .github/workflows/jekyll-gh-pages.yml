@@ -38,11 +38,6 @@ jobs:
           New-Item -Path . -Name "_archive" -ItemType "directory"
           Get-Content ./_posts/* | Select-String -Pattern '(?<=date: ).*' | foreach {$_ -replace("date: ","")} | foreach {$_ | get-date -Format "yyyy-MM-01" } | Sort-Object -Unique | foreach {"---`nmonth: ${_}`n---" | Out-File -FilePath "./_archive/${_}.md" }
      
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pre-compiled
-          path: ./
-
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:

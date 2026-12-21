@@ -3,7 +3,10 @@ services:
     build:
       context: https://github.com/github/pages-gem.git#v231
       dockerfile: Dockerfile.alpine
-    command: sh -c "sh scripts/generate-pages.sh && bundle install && jekyll serve --watch --force_polling -H 0.0.0.0 -P 4000"
+    # The pages-gem image removes its compiler after building, but some gems pinned
+    # in Gemfile.lock must be compiled, so install build-base before bundling.
+    # bundle exec makes jekyll load the Gemfile.lock versions, not the image's.
+    command: sh -c "apk add --no-cache build-base && sh scripts/generate-pages.sh && bundle install && bundle exec jekyll serve --watch --force_polling -H 0.0.0.0 -P 4000"
     ports:
       - "4000:4000"
     volumes:

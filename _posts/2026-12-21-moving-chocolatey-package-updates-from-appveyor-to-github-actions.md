@@ -23,15 +23,8 @@ A few things had quietly gone wrong:
 
 1. **Switch to Chocolatey-AU.** Install it with `choco install chocolatey-au` and change `Import-Module AU` to `Import-Module Chocolatey-AU` in the update scripts.
 2. **Add a GitHub Actions workflow** on a `windows-2025` runner that runs `update_all.ps1` daily, on every push to master, and on demand. I kept the `[AU package]` and `[PUSH package]` commit message commands from the AppVeyor build.
-3. **Run it as a dry run first.** Pushing is controlled by a repository variable, so the new workflow ran next to AppVeyor without publishing anything until I trusted it:
-
-   ```yaml
-   env:
-     au_push: ${{ vars.AU_PUSH == 'true' && github.ref == 'refs/heads/master' }}
-   ```
-
-4. **Fix what the first runs found.** On the newer runner, `Invoke-WebRequest` without `-UseBasicParsing` shows a security prompt, which left one package's update hanging. I also had to tighten the commit command regex: a commit message that only *mentioned* `[PUSH ...]` was being read as a command.
-5. **Delete AppVeyor and SendGrid.** A failed workflow run now sends GitHub's own notification, so no mail setup is needed.
+3. **Fix what the first runs found.** I had to tighten the commit command regex: a commit message that only *mentioned* `[PUSH ...]` was being read as a command.
+4. **Delete AppVeyor and SendGrid.** A failed workflow run now sends GitHub's own notification, so no mail setup is needed.
 
 ### One last gotcha
 

@@ -4,7 +4,7 @@
 # pages need source files. Run from the repository root; used by the deploy
 # workflow and by docker-compose for local preview.
 #
-# Plain POSIX sh with sed/sort only, so it also runs in the Alpine (BusyBox)
+# Plain POSIX sh with awk/sed/sort only, so it also runs in the Alpine (BusyBox)
 # image used for local development.
 set -eu
 
@@ -15,14 +15,35 @@ mkdir -p _tag _archive
 
 # Prints the value of a front matter key from each post. Only the block between
 # the first two "---" lines is read, so text in a post's body never matches.
+# A key with nothing after the colon is read as a multi-line list, printing
+# each "- item" line below it.
 front_matter() {
-  for post in _posts/*; do
-    sed -n "1{/^---/!q;};1d;/^---/q;s/^$1:[[:space:]]*//p" "$post"
-  done
+  awk -v key="$1" '
+    { sub(/\r$/, "") }
+    FNR == 1 { in_fm = ($0 ~ /^---[ \t]*$/); in_list = 0; next }
+    !in_fm { next }
+    /^---[ \t]*$/ { in_fm = 0; next }
+    in_list {
+      if ($0 ~ /^[ \t]*-[ \t]/) { sub(/^[ \t]*-[ \t]*/, ""); print; next }
+      if ($0 ~ /^[ \t]*(#.*)?$/) next
+      in_list = 0
+    }
+    index($0, key ":") == 1 {
+      value = substr($0, length(key) + 2)
+      sub(/^[ \t]+/, "", value)
+      sub(/[ \t]+$/, "", value)
+      if (value == "") in_list = 1; else print value
+    }
+  ' _posts/*
 }
 
-# Tags: "tags: a b" (also accepts "tags: [a, b]")
-front_matter tags | tr -d '[],' | tr -s ' \t' '\n\n' | sed '/^$/d' | sort -u |
+# Tags, in any of these forms:
+#   tags: a b
+#   tags: [a, b]
+#   tags:
+#     - a
+#     - b
+front_matter tags | tr -d "[],\"'" | tr -s ' \t' '\n\n' | sed '/^$/d' | sort -u |
 while read -r tag; do
   printf -- '---\ntag: %s\n---\n' "$tag" > "_tag/$tag.md"
 done

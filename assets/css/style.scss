@@ -69,3 +69,21 @@ iframe {
 .hljs-language {
   float: left;
 }
+
+/*
+  * 404 page: blinking cursor after the heading
+  */
+.not-found h1 {
+  display: inline-block;
+  padding-right: 12px;
+  animation: not-found-cursor .5s alternate infinite;
+}
+
+@keyframes not-found-cursor {
+  from { box-shadow: inset -3px 0 0 currentColor; }
+  to { box-shadow: inset -3px 0 0 transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found h1 { animation: none; }
+}

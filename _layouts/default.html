@@ -14,6 +14,13 @@
   {% assign formattedMonth = page.month | date: '%B %Y' %}
   {% assign title = 'Mike Cole - Blog Archive: ' | append: formattedMonth %}
   {%- endif -%}
+  {%- if paginator.page > 1 -%}
+  {% assign title = title | append: ' - Page ' | append: paginator.page %}
+  {%- endif -%}
+  {% assign ogType = 'website' %}
+  {%- if page.layout == 'post' -%}
+  {% assign ogType = 'article' %}
+  {%- endif -%}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ description }}">
@@ -28,7 +35,8 @@
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
   <meta property="og:title" content="{{ title }}">
-  <meta property="og:type" content="website">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="{{ ogType }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ '/images/thumbs-up.jpg' | absolute_url }}">
   <meta name="application-name" content="Mike Cole's Blog">
@@ -55,11 +63,11 @@
           <p class="lead my-3">{{ site.description }}</p>
         </div>
         <div class="col-lg-3 px-0 text-end">
-          <a href="https://github.com/mikecole" target="_blank" class="bi bi-github h1 me-2"></a>
-          <a href="https://x.com/colemike" target="_blank" class="bi bi-twitter-x h1 me-2"></a>
-          <a href="http://stackoverflow.com/users/86191/mike-cole" target="_blank" class="bi bi-stack-overflow h1 me-2"></a>
-          <a href="http://linkedin.com/in/colemike" target="_blank" class="bi bi-linkedin h1 me-2"></a>
-          <a href="mailto:cole.mike@gmail.com" target="_blank" class="bi bi-envelope-at h1"></a>
+          <a href="https://github.com/mikecole" target="_blank" class="bi bi-github h1 me-2" aria-label="GitHub"></a>
+          <a href="https://x.com/colemike" target="_blank" class="bi bi-twitter-x h1 me-2" aria-label="X (Twitter)"></a>
+          <a href="https://stackoverflow.com/users/86191/mike-cole" target="_blank" class="bi bi-stack-overflow h1 me-2" aria-label="Stack Overflow"></a>
+          <a href="https://www.linkedin.com/in/colemike" target="_blank" class="bi bi-linkedin h1 me-2" aria-label="LinkedIn"></a>
+          <a href="mailto:cole.mike@gmail.com" target="_blank" class="bi bi-envelope-at h1" aria-label="Email"></a>
           <div class="mt-3">
             <a href="https://stackoverflow.com/users/86191/mike-cole"><img src="https://stackoverflow.com/users/flair/86191.png" width="208" height="58" alt="profile for Mike Cole at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Mike Cole at Stack Overflow, Q&amp;A for professional and enthusiast programmers"></a>
           </div>

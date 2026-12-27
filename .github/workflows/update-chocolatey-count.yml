@@ -1,0 +1,50 @@
+# Updates the Chocolatey package count on the about page. When the count has
+# changed, commits it to master and starts a deploy.
+name: Update Chocolatey count
+
+on:
+  schedule:
+    - cron: '47 10 * * *'   # daily, 10:47 UTC
+  workflow_dispatch:
+  # Try out changes to the updater. On branches other than master, nothing is committed.
+  push:
+    paths:
+      - .github/workflows/update-chocolatey-count.yml
+      - scripts/update-chocolatey-count.sh
+
+permissions:
+  contents: write   # to commit the count
+  actions: write    # to start the deploy
+
+concurrency:
+  group: update-chocolatey-count
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Get the count
+        run: sh scripts/update-chocolatey-count.sh
+
+      - name: Commit and deploy if it changed
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add _data/chocolatey.yml
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update Chocolatey package count"
+          git push
+          # Pushes made with the workflow's own token don't trigger other workflows,
+          # so start the deploy here
+          gh workflow run jekyll-gh-pages.yml --ref master

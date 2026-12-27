@@ -39,6 +39,8 @@ All of this happens in the cloud. Claude works in cloud sessions and the install
 
 It also means I don't have to be at my desk. I can start a batch of packages and check on them from my phone. Claude also keeps track of where each package stands and tells me which ones need attention.
 
+The timing helped too. I was on the go over the holidays and didn't want to be stuck at my desk, so a mostly unattended process was a good fit. A few days in, Anthropic started a [holiday offer](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) that made usage count half as much toward the plan limits, plus a free one-time limit reset. That left a lot more room to run packages in batches.
+
 ### The screenshot earns its keep
 
 The first version of the test didn't launch the app. It installed the package, uninstalled it and passed. I had already pushed several packages before Claude started launching each app and capturing a screenshot of it.

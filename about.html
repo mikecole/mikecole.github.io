@@ -23,8 +23,8 @@ tab: about
         michael-cole.37d4ba03) and Claude Certified Developer - Foundations from
         Anthropic (Credly profile mike-cole.f6803d5c, expires 2027-12-04)
       - NuGet Packages: packages owned by "mikecole" on nuget.org
-      - Chocolatey Packages: "Published Packages" on the Chocolatey profile
-      The talk count is computed from _speaking/ and needs no updating.
+      The talk count is computed from _speaking/ and needs no updating. The Chocolatey
+      count is in _data/chocolatey.yml, which a daily workflow updates.
     {% endcomment %}
     <div class="p-4">
         <div class="row">
@@ -54,7 +54,7 @@ tab: about
             Published <a href="https://www.nuget.org/profiles/mikecole" target="_blank">NuGet Packages</a>
           </div>
           <div class="col">
-            <h4>28</h4>
+            <h4>{{ site.data.chocolatey.published_packages }}</h4>
             Published <a href="https://community.chocolatey.org/profiles/cole.mike" target="_blank">Chocolatey Packages</a>
           </div>
         </div>

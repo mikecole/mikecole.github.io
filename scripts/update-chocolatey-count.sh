@@ -16,7 +16,8 @@ page=$(curl -fsSL --retry 3 --max-time 30 "$url")
 # The count is in the <h4> just before the "Published Packages" link
 count=$(printf '%s\n' "$page" | awk '
   /<h4/ { value = $0; gsub(/<[^>]*>|[ \t\r,]/, "", value) }
-  /id="profilePackagesLink"/ { print value; exit }
+  /id="profilePackagesLink"/ { count = value }
+  END { print count }
 ')
 
 case "$count" in

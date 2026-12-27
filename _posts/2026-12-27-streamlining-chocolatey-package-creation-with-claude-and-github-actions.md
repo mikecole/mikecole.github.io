@@ -31,7 +31,7 @@ Now I pick an app, and [Claude](https://claude.com/claude-code) does most of the
 
 The test packs the package, installs it, launches the app, installs it again over the top, uninstalls it and checks for anything left behind. If an installer is stuck waiting on a dialog, the test times out and saves a screenshot of it.
 
-I added more than 100 packages this way in a little over a week.
+I added more than 100 packages this way in a little over a week. Some of them are still going through Chocolatey's moderation.
 
 ### Nothing on my machine
 
@@ -61,7 +61,7 @@ Chocolatey runs its own install test, the [package verifier](https://docs.chocol
 - **[Docker Sandboxes](https://community.chocolatey.org/packages/docker-sandboxes)** needs Windows build 19045 or later. The verifier is on build 17763.
 - **[Pokémon TCG Live](https://community.chocolatey.org/packages/pokemon-tcgl)** has an installer that refuses to run on Windows Server at all.
 
-We aren't tied to one operating system. The workflow lets me choose Windows Server 2025 or 2022, and when Pokémon TCG Live failed, Claude suggested trying Windows 11. Docker Sandboxes passed on Server 2025, and Pokémon TCG Live passed on Windows 11.
+We aren't tied to one operating system. The workflow lets me choose Windows Server 2025 or 2022, and when Pokémon TCG Live failed, Claude suggested trying Windows 11. Docker Sandboxes passed on Server 2025, and Pokémon TCG Live passed on Windows 11. (The Windows 11 run was a one-off, so it isn't an option in the workflow linked below.)
 
 That tells me whether a package is broken or just can't run on the verifier. It's also evidence. I linked the passing runs when I asked for the packages to be exempted from the install test, and a moderator agreed both times.
 

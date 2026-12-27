@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Your ASP.NET Membership Provider Is Storing Passwords Like It's 2005
+title: Your Old ASP.NET Login Is One Database Leak From Disaster
 tags: aspnet security dotnet membership legacy
 meta-description: The classic ASP.NET SqlMembershipProvider wasn't built badly. It was built for a threat model that no longer exists, and it has been quietly decaying ever since. Here's what it actually does to your passwords, measured.
 ---

@@ -36,3 +36,17 @@ if ($failed) { exit 1 }
 ```
 
 I tested it by breaking one package on purpose, watching the run go red, and reverting. The workflow has been publishing updates since.
+
+### Use it yourself
+
+If you maintain AU packages, you can copy these two files as a starting point. The links point to the version that was current when I added this section:
+
+- [`.github/workflows/update.yml`](https://github.com/mikecole/chocolatey-packages/blob/8c6941304cdf3b4787655ab05e5865e52e3df6bf/.github/workflows/update.yml), the workflow
+- [`update_all.ps1`](https://github.com/mikecole/chocolatey-packages/blob/8c6941304cdf3b4787655ab05e5865e52e3df6bf/update_all.ps1), the script it runs, which expects your packages in an `automatic` folder
+
+Before you turn it on:
+
+1. **Replace the gist ID.** Mine is hardcoded in `update.yml`. Create your own gist for the update report and use its ID.
+2. **Check the branch name.** The workflow only publishes from `master`, so change that if your default branch is `main`.
+3. **Add two repository secrets.** `CHOCO_API_KEY` is your Chocolatey community repository API key, and `GIST_TOKEN` is a GitHub personal access token with the `gist` scope.
+4. **Start with a dry run.** Leave the `AU_PUSH` repository variable unset and the workflow only reports what it would update. When the results look right, set it to `true` to start publishing.

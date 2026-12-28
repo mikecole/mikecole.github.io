@@ -5,6 +5,9 @@
   {% assign description = 'Mike Cole is the principal consultant at Cole Consulting, LLC. He is also an experienced conference speaker, and blogs about Microsoft, JavaScript, and other web-related technologies.' %}
   {%- if page.meta-description -%}
   {% assign description = page.meta-description %}
+  {%- elsif page.tag -%}
+  {% assign titles = site.tags[page.tag] | map: 'title' | join: '; ' %}
+  {% assign description = "Mike Cole's posts about " | append: page.tag | append: ': ' | append: titles | append: '.' %}
   {%- endif -%}
 
   {%- comment -%} seo-title is for pages whose heading is too vague for search results {%- endcomment %}
@@ -17,6 +20,8 @@
   {%- endif -%}
   {%- if paginator.page > 1 -%}
   {% assign title = page.title | append: ' - Page ' | append: paginator.page %}
+  {% assign titles = paginator.posts | map: 'title' | join: '; ' %}
+  {% assign description = "Older posts by Mike Cole: " | append: titles | append: '.' %}
   {%- endif -%}
   {%- unless title contains 'Mike Cole' -%}
   {% assign title = title | append: ' | Mike Cole' %}
@@ -27,7 +32,7 @@
   {%- endif -%}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ description }}">
+  <meta name="description" content="{{ description | escape }}">
   <meta name="author" content="Mike Cole">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {%- comment -%} generate-pages.sh sets "sitemap: false" on pages that only repeat a post or two {%- endcomment %}
@@ -38,9 +43,9 @@
   <meta name="twitter:site" content="@colemike">
   <meta name="twitter:creator" content="@colemike">
   <meta name="twitter:title" content="{{ title }}">
-  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:description" content="{{ description | escape }}">
   <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
+  <meta property="og:description" content="{{ description | escape }}">
   <meta property="og:type" content="{{ ogType }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ '/images/thumbs-up.jpg' | absolute_url }}">

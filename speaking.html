@@ -28,7 +28,7 @@ tab: speaking
     <td class="align-middle">
       {%- if talk.image -%}
       <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#{{ forloop.index }}" aria-label="Show session evaluations for {{ talk.title }}">{% include icons/info-circle.svg %}</button>
-      {% include speaking_image_modal.html id=forloop.index url=talk.image title=talk.title %}
+      {% include speaking_image_modal.html id=forloop.index url=talk.image width=talk.image-width height=talk.image-height title=talk.title %}
       {%- endif -%}
     </td>
   </tr>

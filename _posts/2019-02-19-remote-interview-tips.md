@@ -10,4 +10,4 @@ I'm giving a presentation to college students in a few days on tips for remote i
 is awesome and worth the $5/mo subscription.
 </p>
 
-<iframe src="//slides.com/mikecole/remote-interview-tips/embed" width="576" height="420" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+<iframe title="Remote Interview Tips slides" loading="lazy" src="https://slides.com/mikecole/remote-interview-tips/embed" width="576" height="420" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>

@@ -54,7 +54,7 @@ Both installs had looked successful. An exit code of 0 tells you the installer f
 
 This is what I look for now, here from the Redis Insight package:
 
-![Redis Insight showing its first-run settings window after a test install](/images/2026-redisinsight-package-test.png){: .img-fluid }
+![Redis Insight showing its first-run settings window after a test install](/images/2026-redisinsight-package-test.webp){: .img-fluid width="1004" height="713" loading="lazy" }
 
 ## When the operating system is the problem
 

@@ -2,7 +2,7 @@
 layout: blog
 ---
 <h1 class="h2">Topic: {{ page.tag }}</h1>
-<section itemscope itemtype="http://schema.org/Blog">
+<section>
     {% for post in site.tags[page.tag] %}
         {% include post_display.html url=post.url title=post.title date=post.date tags=post.tags content=post.excerpt %}
     {% endfor %}

@@ -19,6 +19,14 @@ exclude:
   - docker-compose.yml
   - scripts
 
+# Comments, stored in this repository's GitHub Discussions (https://giscus.app).
+# Posts show no comments until category_id is set.
+giscus:
+  repo: mikecole/mikecole.github.io
+  repo_id: MDEwOlJlcG9zaXRvcnkxNjU2NTk5Mg==
+  category: Announcements
+  category_id: DIC_kwDOAPzG6M4DOmwf
+
 collections:
     tag:
         permalink: /tags/:title

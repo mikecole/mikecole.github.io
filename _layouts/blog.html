@@ -33,7 +33,7 @@ layout: default
         {% assign sortedmonths = site.archive | sort %}
         {% for month in sortedmonths reversed %}
         <li>
-            <a href="/archive/{{ month.month }}">{{ month.month | date: '%B %Y' }}</a>
+            <a href="/archive/{{ month.month }}/">{{ month.month | date: '%B %Y' }}</a>
         </li>
         {% endfor %}
         </ol>

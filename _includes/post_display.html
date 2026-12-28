@@ -1,11 +1,9 @@
 <article class="blog-post" itemprop="blogPosts" itemscope itemtype="http://schema.org/BlogPosting">
-    <h2 class="display-5 link-body-emphasis mb-1">
-        {%- if include.url -%}
-        <a href="{{ include.url }}" class="title-link">{{ include.title }}</a>
-        {%- else -%}
-        {{ include.title }}
-        {%- endif -%}
-    </h2>
+    {%- if include.url %}
+    <h2 class="display-5 link-body-emphasis mb-1"><a href="{{ include.url }}" class="title-link">{{ include.title }}</a></h2>
+    {%- else %}
+    <h1 class="display-5 link-body-emphasis mb-1">{{ include.title }}</h1>
+    {%- endif %}
     <p class="blog-post-meta">
         <i class="me-3 bi bi-calendar"> {{ include.date | date: "%m/%d/%Y" }}</i>
         {%- if include.url -%}

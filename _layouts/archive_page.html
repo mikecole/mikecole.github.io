@@ -2,7 +2,7 @@
 layout: blog
 ---
 {% assign archiveDate = page.month | date: '%B %Y' %}
-<h2>Archive: {{ archiveDate }}</h2>
+<h1 class="h2">Archive: {{ archiveDate }}</h1>
 <section itemscope itemtype="http://schema.org/Blog">
     {% for post in site.posts reversed %}
         {% assign postDate = post.date | date: '%B %Y' %}

@@ -10,7 +10,7 @@ layout: default
   <div class="col-md-3">
     <div style="top: 2rem;">
       <div class="p-4">
-        <h4 class="fst-italic">Topics</h4>
+        <h2 class="h4 fst-italic">Topics</h2>
         {% capture tags %}
         {% for tag in site.tags %}
         {{ tag[1].size | plus: -10000 }}###{{ tag[0] }}###{{ tag[1].size }}
@@ -28,7 +28,7 @@ layout: default
       </div>
 
       <div class="p-4">
-        <h4 class="fst-italic">Archives</h4>
+        <h2 class="h4 fst-italic">Archives</h2>
         <ol class="list-unstyled mb-0">
         {% assign sortedmonths = site.archive | sort %}
         {% for month in sortedmonths reversed %}

@@ -59,7 +59,12 @@
     <header class="h-1">
       <div class="p-4 p-md-5 mb-2 rounded text-body-emphasis bg-body-secondary row">
         <div class="col-lg-8 px-0">
-          <h1 class="display-4 fst-italic">{{ site.title }}</h1>
+          {%- comment -%} The site name is the h1 only on the blog list; other pages have their own h1 {%- endcomment %}
+          {% if page.title == 'Blog' -%}
+          <h1 class="site-title display-4 fst-italic">{{ site.title }}</h1>
+          {%- else -%}
+          <p class="site-title display-4 fst-italic">{{ site.title }}</p>
+          {%- endif %}
           <p class="lead my-3">{{ site.description }}</p>
         </div>
         <div class="col-lg-3 px-0 text-end">

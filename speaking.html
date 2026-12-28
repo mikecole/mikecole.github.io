@@ -24,7 +24,7 @@ tab: speaking
     </td>
     <td class="align-middle">{{ talk.conference }}</td>
     <td class="align-middle">{{ talk.location }}</td>
-    <td class="align-middle">{{ talk.date | date: "%m/%d/%Y" }}</td>
+    <td class="align-middle"><time datetime="{{ talk.date | date: "%Y-%m-%d" }}">{{ talk.date | date: "%m/%d/%Y" }}</time></td>
     <td class="align-middle">
       {%- if talk.image -%}
       <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#{{ forloop.index }}" aria-label="Show session evaluations for {{ talk.title }}">{% include icons/info-circle.svg %}</button>

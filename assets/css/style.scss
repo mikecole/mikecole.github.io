@@ -20,6 +20,14 @@ h1, h2, h3, h4, h5, h6, .site-title {
   margin-bottom: .5rem;
 }
 
+/* Bootstrap Icons, inlined from _includes/icons */
+.icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -.125em;
+  fill: currentColor;
+}
+
 .flex-auto {
   flex: 0 0 auto;
 }

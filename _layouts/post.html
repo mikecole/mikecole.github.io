@@ -6,10 +6,20 @@ layout: blog
 
 <div id="disqus_thread"></div>
 <script type="text/javascript">
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://colemike.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
+    (function() {
+    function loadComments() {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://colemike.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    }
+    // Wait until the reader is getting close to the comments
+    var observer = new IntersectionObserver(function(entries) {
+        if (entries.some(function(e) { return e.isIntersecting; })) {
+            observer.disconnect();
+            loadComments();
+        }
+    }, { rootMargin: '600px' });
+    observer.observe(document.getElementById('disqus_thread'));
     })();
 </script>

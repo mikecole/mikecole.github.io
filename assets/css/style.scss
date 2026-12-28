@@ -83,6 +83,41 @@ iframe {
   color-scheme: light;
 }
 
+.post-content {
+  overflow-wrap: break-word;
+}
+
+/* On phones, stack each talk's details instead of using columns */
+@media (max-width: 767.98px) {
+  .talks thead {
+    display: none;
+  }
+  .talks tbody, .talks tr, .talks td {
+    display: block;
+  }
+  .talks tr {
+    padding: .75rem 0;
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  }
+  .talks td {
+    padding: 0;
+    border: 0;
+  }
+  .talks td:first-child {
+    font-weight: 700;
+  }
+  .talks .btn {
+    margin-top: .5rem;
+  }
+}
+
+/* Shrink embeds to fit phones, keeping the shape of the slides (576x420) */
+.post-content iframe {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 576 / 420;
+}
+
 /*
 * Highlight.js overrides
 */

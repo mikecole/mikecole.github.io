@@ -7,16 +7,20 @@
   {% assign description = page.meta-description %}
   {%- endif -%}
 
-  {% assign title = 'Mike Cole - ' | append: page.title %}
+  {%- comment -%} seo-title is for pages whose heading is too vague for search results {%- endcomment %}
+  {% assign title = page.seo-title | default: page.title %}
   {%- if page.tag -%}
-  {% assign title = 'Mike Cole - Blog Topic: ' | append: page.tag %}
+  {% assign title = 'Posts About ' | append: page.tag %}
   {%- elsif page.month -%}
   {% assign formattedMonth = page.month | date: '%B %Y' %}
-  {% assign title = 'Mike Cole - Blog Archive: ' | append: formattedMonth %}
+  {% assign title = 'Posts From ' | append: formattedMonth %}
   {%- endif -%}
   {%- if paginator.page > 1 -%}
-  {% assign title = title | append: ' - Page ' | append: paginator.page %}
+  {% assign title = page.title | append: ' - Page ' | append: paginator.page %}
   {%- endif -%}
+  {%- unless title contains 'Mike Cole' -%}
+  {% assign title = title | append: ' | Mike Cole' %}
+  {%- endunless -%}
   {% assign ogType = 'website' %}
   {%- if page.layout == 'post' -%}
   {% assign ogType = 'article' %}

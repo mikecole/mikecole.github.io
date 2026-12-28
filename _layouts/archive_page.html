@@ -8,7 +8,7 @@ layout: blog
         {% assign postDate = post.date | date: '%B %Y' %}
 
         {%- if postDate == archiveDate -%}
-            {% include post_display.html url=post.url title=post.title date=post.date tags=post.tags content=post.content %}
+            {% include post_display.html url=post.url title=post.title date=post.date tags=post.tags content=post.excerpt %}
         {%- endif -%}
     {% endfor %}
 </section>

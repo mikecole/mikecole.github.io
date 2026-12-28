@@ -4,7 +4,7 @@ title: Blog
 ---
 <section itemscope itemtype="http://schema.org/Blog">
     {% for post in paginator.posts %}
-        {% include post_display.html url=post.url title=post.title date=post.date tags=post.tags content=post.content %}
+        {% include post_display.html url=post.url title=post.title date=post.date tags=post.tags content=post.excerpt %}
     {% endfor %}
 </section>
 

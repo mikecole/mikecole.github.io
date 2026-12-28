@@ -43,15 +43,19 @@ front_matter() {
 #   tags:
 #     - a
 #     - b
-front_matter tags | tr -d "[],\"'" | tr -s ' \t' '\n\n' | sed '/^$/d' | sort -u |
-while read -r tag; do
-  printf -- '---\ntag: %s\n---\n' "$tag" > "_tag/$tag.md"
+front_matter tags | tr -d "[],\"'" | tr -s ' \t' '\n\n' | sed '/^$/d' | sort | uniq -c |
+while read -r count tag; do
+  # A tag with a single post adds nothing over the post itself, so it's kept out
+  # of the sitemap and search results (_layouts/default.html adds the noindex)
+  sitemap=true
+  if [ "$count" -lt 2 ]; then sitemap=false; fi
+  printf -- '---\ntag: %s\nsitemap: %s\n---\n' "$tag" "$sitemap" > "_tag/$tag.md"
 done
 
-# Archive months: "date: 2024-07-05" -> 2024-07-01
+# Archive months: "date: 2024-07-05" -> 2024-07-01. Also kept out of search results.
 front_matter date | tr -d "\"'" | cut -c1-7 | sort -u |
 while read -r month; do
-  printf -- '---\nmonth: %s-01\n---\n' "$month" > "_archive/$month-01.md"
+  printf -- '---\nmonth: %s-01\nsitemap: false\n---\n' "$month" > "_archive/$month-01.md"
 done
 
 echo "Generated $(ls _tag | wc -l | tr -d ' ') tag pages and $(ls _archive | wc -l | tr -d ' ') archive pages."

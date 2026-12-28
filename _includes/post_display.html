@@ -16,7 +16,12 @@
             </a>
         {% endfor %}
     </p>
+    {%- if include.url %}
+    <p>{{ include.content | strip_html | normalize_whitespace | truncatewords: 60 }}</p>
+    <p><a href="{{ include.url }}">Read more<span class="visually-hidden">: {{ include.title }}</span></a></p>
+    {%- else %}
     <div class="post-content">
         {{ include.content }}
     </div>
+    {%- endif %}
 </article>

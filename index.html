@@ -1,10 +1,12 @@
 ---
 layout: blog
 title: Blog
+meta-description: Mike Cole is an independent software consultant in Iowa who writes about .NET, Azure, DevOps, Chocolatey and JavaScript, with fixes for problems from real projects.
+seo-title: Mike Cole | .NET, Azure and DevOps Consultant and Blogger
 ---
-<section itemscope itemtype="http://schema.org/Blog">
+<section>
     {% for post in paginator.posts %}
-        {% include post_display.html url=post.url title=post.title date=post.date tags=post.tags content=post.content %}
+        {% include post_display.html url=post.url title=post.title date=post.date tags=post.tags content=post.excerpt %}
     {% endfor %}
 </section>
 

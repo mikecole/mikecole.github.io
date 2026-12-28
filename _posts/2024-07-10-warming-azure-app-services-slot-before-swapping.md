@@ -15,6 +15,7 @@ step would work reliably within 2 minutes. It seems that when your site does not
 In our deployment GitHub Actions jobs, I added the following step to manually warm up the site. The `warmup_url` should point to a page on your *staging* slot. We have it pointing to a health checks endpoint so we can ensure stability before swapping. `--connect-timeout=30` will attempt to connect to the site for 30 seconds, then retry 4 times with a 30 second delay in between attempts. `-f` argument will tell your retry loop to not fail the step if it receives an http error. `--retry-all-errors` is an
 aggressive form of retry which ensures a retry on pretty much everything that isn't a 200 level success code. The second `curl` statement instructs the step to fail, which will fail the entire job altogether.
 
+{% raw %}
 ```yaml
 - name: Warmup
   if: inputs.warmup_url != ''
@@ -30,5 +31,6 @@ aggressive form of retry which ensures a retry on pretty much everything that is
         --fail-with-body \
         ${{ inputs.warmup_url }}
 ```
+{% endraw %}
 
 After adding this to all of our slot swap deployments, we consistently saw quite a bit more reliable behavior, and no more frustrating 20 minute black hole failures.

@@ -1,9 +1,11 @@
 ---
 layout: default
 title: Speaking
+meta-description: Conference and user group talks Mike Cole has given since 2010, on topics including GitHub Pages, remote work and Chocolatey, with dates and locations.
+seo-title: Conference Talks and Speaking History
 tab: speaking
 ---
-<h2>History</h2>
+<h1 class="h2">Speaking History</h1>
 <table class="table">
   <thead>
     <tr>
@@ -22,11 +24,11 @@ tab: speaking
     </td>
     <td class="align-middle">{{ talk.conference }}</td>
     <td class="align-middle">{{ talk.location }}</td>
-    <td class="align-middle">{{ talk.date | date: "%m/%d/%Y" }}</td>
+    <td class="align-middle"><time datetime="{{ talk.date | date: "%Y-%m-%d" }}">{{ talk.date | date: "%m/%d/%Y" }}</time></td>
     <td class="align-middle">
       {%- if talk.image -%}
-      <button type="button" class="btn btn-secondary btn-sm bi bi-info-circle" data-bs-toggle="modal" data-bs-target="#{{ forloop.index }}" aria-label="Show session evaluations for {{ talk.title }}"></button>
-      {% include speaking_image_modal.html id=forloop.index url=talk.image title=talk.title %}
+      <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#{{ forloop.index }}" aria-label="Show session evaluations for {{ talk.title }}">{% include icons/info-circle.svg %}</button>
+      {% include speaking_image_modal.html id=forloop.index url=talk.image width=talk.image-width height=talk.image-height title=talk.title %}
       {%- endif -%}
     </td>
   </tr>

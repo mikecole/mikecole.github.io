@@ -1,0 +1,56 @@
+{%- comment -%}
+  JSON-LD for search engines: the article on posts, the author and site everywhere else.
+  Takes description and image (absolute URL).
+{%- endcomment -%}
+{%- capture person -%}
+{
+      "@type": "Person",
+      "@id": "{{ '/#person' | absolute_url }}",
+      "name": "Mike Cole",
+      "url": "{{ '/about/' | absolute_url }}",
+      "image": "{{ '/images/headshot.jpeg' | absolute_url }}",
+      "jobTitle": "Principal Consultant",
+      "worksFor": { "@type": "Organization", "name": "Cole Consulting, LLC", "url": "https://cole-consulting.net" },
+      "sameAs": [
+        "https://github.com/mikecole",
+        "https://x.com/colemike",
+        "https://stackoverflow.com/users/86191/mike-cole",
+        "https://www.linkedin.com/in/colemike"
+      ]
+    }
+{%- endcapture -%}
+{%- if page.layout == 'post' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ include.description | jsonify }},
+    "image": {{ include.image | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "mainEntityOfPage": "{{ page.url | absolute_url }}",
+    "keywords": {{ page.tags | jsonify }},
+    "author": {{ person }}
+  }
+  </script>
+{%- elsif page.tab == 'about' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "{{ page.url | absolute_url }}",
+    "mainEntity": {{ person }}
+  }
+  </script>
+{%- elsif page.url == '/' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": "{{ '/' | absolute_url }}",
+    "description": {{ site.description | jsonify }},
+    "author": {{ person }}
+  }
+  </script>
+{%- endif -%}

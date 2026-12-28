@@ -27,22 +27,22 @@ layout: blog
 </section>
 {%- endif %}
 
-<div id="disqus_thread"></div>
-<script type="text/javascript">
-    (function() {
-    function loadComments() {
-        var d = document, s = d.createElement('script');
-        s.src = 'https://colemike.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    }
-    // Wait until the reader is getting close to the comments
-    var observer = new IntersectionObserver(function(entries) {
-        if (entries.some(function(e) { return e.isIntersecting; })) {
-            observer.disconnect();
-            loadComments();
-        }
-    }, { rootMargin: '600px' });
-    observer.observe(document.getElementById('disqus_thread'));
-    })();
-</script>
+{%- if site.giscus.category_id %}
+<section id="comments">
+    <script src="https://giscus.app/client.js"
+        data-repo="{{ site.giscus.repo }}"
+        data-repo-id="{{ site.giscus.repo_id }}"
+        data-category="{{ site.giscus.category }}"
+        data-category-id="{{ site.giscus.category_id }}"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="dark"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+{%- endif %}

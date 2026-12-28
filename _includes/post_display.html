@@ -7,7 +7,7 @@
     <p class="blog-post-meta">
         <i class="me-3">{% include icons/calendar.svg %} <time datetime="{{ include.date | date: "%Y-%m-%d" }}">{{ include.date | date: "%m/%d/%Y" }}</time></i>
         {%- if include.url -%}
-        <i class="me-3">{% include icons/chat-right-dots.svg %} <a href="{{ include.url }}">Comment</a></i>
+        <i class="me-3">{% include icons/chat-right-dots.svg %} <a href="{{ include.url }}#comments">Comment</a></i>
         {%- endif -%}
 
         {% for tag in include.tags %}
